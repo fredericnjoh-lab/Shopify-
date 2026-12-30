@@ -1,5 +1,6 @@
 (() => {
   const SHOP = "https://fredjoclothing.com";
+  const CLUB = "https://club.fredjoclothing.com";
   const FEATURED_COLLECTIONS = [
     "no-apologies-club",
     "hoodies",
@@ -25,6 +26,9 @@
       heroTitle: "No Apologies",
       heroLede: "Une coupe oversized. Une présence calme. Un standard sans compromis.",
       enterClub: "Entrer dans le Club",
+      seeCapsule: "La capsule",
+      clubKicker: "No Apologies Club",
+      clubLine: "Créateurs et ambassadeurs.",
       seeAll: "Tout voir",
       capsule: "La capsule",
       pieces: "Les pièces",
@@ -72,6 +76,9 @@
       heroTitle: "No Apologies",
       heroLede: "An oversized cut. A quiet presence. A standard without compromise.",
       enterClub: "Enter the Club",
+      seeCapsule: "The capsule",
+      clubKicker: "No Apologies Club",
+      clubLine: "Creators and ambassadors.",
       seeAll: "See all",
       capsule: "The capsule",
       pieces: "The pieces",
@@ -455,7 +462,10 @@
           <p class="kicker">${escapeHtml(t("kicker"))}</p>
           <h1>${escapeHtml(t("heroTitle"))}</h1>
           <p class="lede">${escapeHtml(t("heroLede"))}</p>
-          <a class="btn" href="#/collection/no-apologies-club">${escapeHtml(t("enterClub"))}</a>
+          <div class="hero__actions">
+            <a class="btn" href="${CLUB}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("enterClub"))}</a>
+            <a class="btn btn--ghost" href="#/collection/no-apologies-club">${escapeHtml(t("seeCapsule"))}</a>
+          </div>
         </div>
       </section>
       <div class="chips">${chips}</div>
@@ -473,6 +483,11 @@
         </div>
       </section>
       <div class="grid">${state.products.slice(0, 6).map(card).join("")}</div>
+      <section class="club">
+        <p class="kicker">${escapeHtml(t("clubKicker"))}</p>
+        <p class="serif">${escapeHtml(t("clubLine"))}</p>
+        <a class="btn" href="${CLUB}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("enterClub"))}</a>
+      </section>
       <blockquote class="quote">
         <p>${escapeHtml(t("quote"))}</p>
         <span>—Fred</span>

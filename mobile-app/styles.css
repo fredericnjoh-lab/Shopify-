@@ -211,6 +211,17 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
   color: var(--ivory);
 }
 .lede { margin: 14px 0 22px; max-width: 18em; }
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.club {
+  margin: 8px 16px 0;
+  padding: 22px 18px;
+  border: 1px solid var(--line);
+}
+.club .serif { margin: 0 0 18px; }
 
 .btn {
   display: inline-flex;
@@ -588,6 +599,9 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 @media (max-width: 340px) {
   .wordmark { font-size: 24px; letter-spacing: 0.12em; }
   .lang-btn { padding: 0 4px; }
+  .hero { min-height: 72vh; }
+  .hero h1 { font-size: 44px; }
+  .lede { font-size: 17px; }
 }
 
 @media (min-width: 431px) {
