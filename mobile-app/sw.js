@@ -1,4 +1,4 @@
-const CACHE = "fredjo-app-v9";
+const CACHE = "fredjo-app-v10";
 const SHELL = [
   "./",
   "./index.html",
