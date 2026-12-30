@@ -403,8 +403,7 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 .product-gallery img {
   flex: 0 0 100%;
   width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 5;
+  height: min(42vh, 360px);
   object-fit: contain;
   object-position: center;
   background: #161616;
@@ -421,7 +420,7 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
   padding: 4px 8px;
 }
 
-.product-body { padding: 20px 16px 120px; }
+.product-body { padding: 16px 16px calc(var(--tabbar) + var(--safe-bottom) + 96px); }
 .vendor {
   font-family: var(--mono);
   font-size: 10px;
@@ -495,6 +494,14 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
   background: rgba(10, 10, 10, 0.96);
   border-top: 1px solid var(--line);
   z-index: 18;
+}
+.buybar .btn {
+  min-height: 46px;
+  padding: 8px 10px;
+  letter-spacing: 0.08em;
+  font-size: 10px;
+  line-height: 1.2;
+  text-align: center;
 }
 .qty {
   display: grid;
@@ -602,6 +609,19 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
   .hero { min-height: 72vh; }
   .hero h1 { font-size: 44px; }
   .lede { font-size: 17px; }
+  .product-body h1 { font-size: 26px; }
+}
+
+@media (max-height: 740px) {
+  .product-gallery img { height: min(30vh, 220px); }
+  .product-body { padding-top: 12px; }
+  .option { margin-top: 14px; }
+}
+
+@media (max-height: 600px) {
+  .product-gallery img { height: min(26vh, 168px); }
+  .product-body h1 { font-size: 24px; margin: 4px 0 6px; }
+  .option { margin-top: 10px; }
 }
 
 @media (min-width: 431px) {
