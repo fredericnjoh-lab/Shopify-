@@ -324,10 +324,39 @@
     return response.json();
   }
 
+  function applyPack(pack) {
+    state.products = pack.products || [];
+    state.collections = pack.collections || [];
+    const byHandle = Object.fromEntries(state.products.map((product) => [product.handle, product]));
+    state.collectionProducts = {};
+    Object.entries(pack.collectionProducts || {}).forEach(([handle, handles]) => {
+      state.collectionProducts[handle] = (handles || []).map((item) => byHandle[item]).filter(Boolean);
+    });
+    syncCartPrices();
+  }
+
+  async function loadSnapshot() {
+    const response = await fetch("./catalog.json");
+    if (!response.ok) throw new Error("snapshot");
+    const data = await response.json();
+    const pack = data[currency()];
+    if (!pack || !Array.isArray(pack.products) || !pack.products.length) throw new Error("snapshot");
+    applyPack(pack);
+  }
+
   async function loadCatalog() {
     state.loading = true;
     state.error = "";
     render();
+    let snapshotOk = false;
+    try {
+      await loadSnapshot();
+      snapshotOk = true;
+      state.loading = false;
+      render();
+    } catch {
+      snapshotOk = false;
+    }
     try {
       const [productsPayload, collectionsPayload] = await Promise.all([
         fetchJson("/products.json?limit=250"),
@@ -335,20 +364,26 @@
       ]);
       state.products = productsPayload.products || [];
       state.collections = (collectionsPayload.collections || []).filter((collection) => collection.products_count > 0);
+      if (!snapshotOk) state.collectionProducts = {};
       syncCartPrices();
       state.loading = false;
+      state.error = "";
     } catch {
       state.loading = false;
-      state.error = t("error");
+      if (!state.products.length) state.error = t("error");
     }
     render();
   }
 
   async function loadCollection(handle) {
-    if (state.collectionProducts[handle]) return state.collectionProducts[handle];
-    const payload = await fetchJson(`/collections/${encodeURIComponent(handle)}/products.json?limit=250`);
-    state.collectionProducts[handle] = payload.products || [];
-    return state.collectionProducts[handle];
+    try {
+      const payload = await fetchJson(`/collections/${encodeURIComponent(handle)}/products.json?limit=250`);
+      state.collectionProducts[handle] = payload.products || [];
+      return state.collectionProducts[handle];
+    } catch (error) {
+      if (state.collectionProducts[handle]) return state.collectionProducts[handle];
+      throw error;
+    }
   }
 
   function filteredProducts(list) {
