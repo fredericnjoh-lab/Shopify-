@@ -1,2 +1,6 @@
 # Shopify-generated assets the CLI must not overwrite during `theme dev`
 assets/country-flags.css
+
+# Standalone mobile app. Not part of the live theme.
+mobile-app/
+vercel.json
