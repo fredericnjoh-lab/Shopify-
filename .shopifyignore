@@ -3,3 +3,4 @@ assets/country-flags.css
 
 # Standalone mobile app. Not part of the live theme.
 mobile-app/
+vercel.json
