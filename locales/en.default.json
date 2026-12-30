@@ -406,7 +406,9 @@
       "create_account": "Create account"
     },
     "footer": {
-      "social_platform": "{{ name }} on {{ platform }}"
+      "social_platform": "{{ name }} on {{ platform }}",
+      "club": "The Club",
+      "app": "The app"
     }
   },
   "products": {
