@@ -357,7 +357,9 @@
       "create_account": "Créer un compte"
     },
     "footer": {
-      "social_platform": "{{ name }} sur {{ platform }}"
+      "social_platform": "{{ name }} sur {{ platform }}",
+      "club": "Le Club",
+      "app": "L'application"
     }
   },
   "products": {

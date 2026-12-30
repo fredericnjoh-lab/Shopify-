@@ -5160,6 +5160,16 @@ predictive-search form{
   text-align:center;
 }
 
+.fredjo-footer-links{
+  display:flex;
+  justify-content:center;
+  gap:18px;
+}
+
+.fredjo-footer-links a{
+  color:var(--colorFooterText);
+}
+
 ul+.footer__small-text{
     padding-top:15px;
 }
