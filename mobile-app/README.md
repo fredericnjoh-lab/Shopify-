@@ -7,7 +7,7 @@ This folder is listed in `.shopifyignore`. It does not ship with the live theme.
 ## Run
 
 ```
-node mobile-app/server.js
+node mobile-app/serve.js
 ```
 
 Open `http://127.0.0.1:4173`.
