@@ -188,6 +188,12 @@
     }).format(Number(amount || 0));
   }
 
+  function displayVendor(vendor) {
+    const value = String(vendor || "").trim();
+    if (!value || /myshopify\.com$/i.test(value)) return "FredJo";
+    return value;
+  }
+
   function imgUrl(src, width) {
     if (!src) return "";
     try {
@@ -410,7 +416,7 @@
       <article class="card">
         <a href="#/product/${encodeURIComponent(product.handle)}">
           <div class="card__media">
-            ${image ? `<img src="${escapeHtml(image)}" alt="${escapeHtml(product.title)}" width="700" height="933" loading="lazy">` : ""}
+            ${image ? `<img src="${escapeHtml(image)}" alt="${escapeHtml(product.title)}" width="700" height="875" loading="lazy">` : ""}
             ${isAvailable(product) ? "" : `<span class="sold">${escapeHtml(t("soldOut"))}</span>`}
           </div>
           <h3>${escapeHtml(product.title)}</h3>
@@ -539,7 +545,7 @@
         </button>
       </section>
       <div class="product-body">
-        <div class="vendor">${escapeHtml(product.vendor || "FredJo")}</div>
+        <div class="vendor">${escapeHtml(displayVendor(product.vendor))}</div>
         <h1>${escapeHtml(product.title)}</h1>
         <div class="product-price">${escapeHtml(money(variant.price))}</div>
         ${optionsHtml}
@@ -582,7 +588,7 @@
         (item) => `
         <article class="line">
           <a href="#/product/${encodeURIComponent(item.handle)}">
-            <img src="${escapeHtml(imgUrl(item.image, 300))}" alt="${escapeHtml(item.title)}" width="84" height="112">
+            <img src="${escapeHtml(imgUrl(item.image, 300))}" alt="${escapeHtml(item.title)}" width="84" height="105">
           </a>
           <div>
             <h3>${escapeHtml(item.title)}</h3>
