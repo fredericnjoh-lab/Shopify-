@@ -230,6 +230,26 @@
       .filter((name) => name && name !== "Title");
   }
 
+  function imageSrcKey(src) {
+    return String(src || "").split("?")[0];
+  }
+
+  function galleryIndexForVariant(product, variant) {
+    if (!product || !variant) return 0;
+    const images = product.images || [];
+    const byVariant = images.findIndex((image) => (image.variant_ids || []).includes(variant.id));
+    if (byVariant >= 0) return byVariant;
+    const featured = variant.featured_image && variant.featured_image.src;
+    if (!featured) return 0;
+    const key = imageSrcKey(featured);
+    const bySrc = images.findIndex((image) => imageSrcKey(image.src) === key);
+    return bySrc >= 0 ? bySrc : 0;
+  }
+
+  function isColorOption(name) {
+    return /^(color|colour|couleur)$/i.test(String(name || "").trim());
+  }
+
   function currentVariant(product) {
     const names = optionNames(product);
     if (!names.length) return product.variants[0];
@@ -524,7 +544,7 @@
     if (!state.selected._handle || state.selected._handle !== product.handle) {
       state.selected = { ...defaultSelection(product), _handle: product.handle };
       state.qty = 1;
-      state.galleryIndex = 0;
+      state.galleryIndex = galleryIndexForVariant(product, currentVariant(product) || product.variants[0]);
     }
     const variant = currentVariant(product) || product.variants[0];
     const images = product.images.length ? product.images : [{ src: "" }];
@@ -701,6 +721,7 @@
     if (sort) sort.value = state.sort;
     const gallery = document.getElementById("gallery");
     if (gallery) {
+      gallery.scrollLeft = state.galleryIndex * gallery.clientWidth;
       gallery.addEventListener("scroll", () => {
         const index = Math.round(gallery.scrollLeft / gallery.clientWidth);
         if (index !== state.galleryIndex) {
@@ -742,6 +763,11 @@
     const option = event.target.closest("[data-option]");
     if (option) {
       state.selected[option.dataset.option] = option.dataset.value;
+      if (isColorOption(option.dataset.option)) {
+        const product = productByHandle(route().handle);
+        const variant = product && currentVariant(product);
+        state.galleryIndex = galleryIndexForVariant(product, variant);
+      }
       render();
       return;
     }
